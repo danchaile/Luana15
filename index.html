@@ -939,8 +939,9 @@
                         <span class="text-charcoal/50 text-xs truncate">— ${escapeHTML(song.artist)}</span>
                     </div>
                     <button type="button"
-                            onclick="voteSong(${JSON.stringify(song.title)}, ${JSON.stringify(song.artist)})"
-                            class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all shrink-0 text-xs ${alreadyVoted ? 'bg-charcoal text-white border-charcoal cursor-default' : 'bg-white text-charcoal/80 border-charcoal/20 hover:border-charcoal'}"
+                            data-vote-title="${escapeHTML(song.title)}"
+                            data-vote-artist="${escapeHTML(song.artist)}"
+                            class="vote-song-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all shrink-0 text-xs ${alreadyVoted ? 'bg-charcoal text-white border-charcoal cursor-default' : 'bg-white text-charcoal/80 border-charcoal/20 hover:border-charcoal'}"
                             ${alreadyVoted ? 'disabled' : ''}>
                         <i class="fa-${alreadyVoted ? 'solid' : 'regular'} fa-heart text-[11px]"></i>
                         <span>${votes}</span>
@@ -951,6 +952,12 @@
 
             countEl.textContent = `${songs.length} ${songs.length === 1 ? 'tema' : 'temas'}`;
         }
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.vote-song-btn');
+            if (!btn || btn.disabled) return;
+            voteSong(btn.dataset.voteTitle, btn.dataset.voteArtist);
+        });
 
         async function addSong(e) {
             e.preventDefault();
